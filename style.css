@@ -254,11 +254,6 @@ body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton 
 body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton .cbutton:active {
   transform: scale(0.95);
 }
-body .fullelems.dailyplannerfullpage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 body .fullelems.dailyplannerfullpage #dailyplanner {
   background-color: var(--c3);
   height: 85%;
@@ -298,7 +293,9 @@ body .fullelems.dailyplannerfullpage #dailyplanner .time input {
   font-size: 2rem;
   color: var(--c4);
 }
-body .fullelems.motivationfullpage {
+body .fullelems.motivationfullpage #Motivation {
+  height: 100%;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
