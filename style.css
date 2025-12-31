@@ -1,464 +1,488 @@
+/* --- VARIABLES --- */
+/* Glass Effect Variables */
+/* Fonts */
+/* --- MIXINS --- */
+/* --- RESET & GLOBAL --- */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-* h1 {
-  color: var(--c4);
-}
 
-html,
 body {
-  height: 100%;
-  width: 100%;
+  background-color: #121212;
+  font-family: "Poppins", sans-serif;
+  color: #EEEEEE;
+  height: 100vh;
+  overflow-x: hidden;
 }
 
-:root {
-  --c1: rgb(34, 40, 49);
-  --c2: rgb(57, 62, 70);
-  --c3: rgb(0, 173, 181);
-  --c4: rgb(238, 238, 238);
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  gap: 1.5rem;
+  background: radial-gradient(circle at top right, #222831, #121212);
+  /* --- HEADER --- */
+  /* --- MAIN NAVIGATION CARDS --- */
+  /* --- FULLSCREEN MODALS --- */
+  /* Utility Class for inner panels */
 }
-
-body main {
-  height: 100%;
+main header {
   width: 100%;
-  background-color: var(--c1);
+  max-width: 1200px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
 }
-body main header {
-  font-family: "Courier New", Courier, monospace;
-  height: 30%;
-  width: 90%;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  background-color: var(--c2);
-  margin: 2rem;
-  border-radius: 10px;
-  border: solid 2px var(--c3);
-}
-body main header h1 {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 3rem;
-  color: var(--c4);
-  font-size: 3rem;
-}
-body main header h2 {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 1.5rem;
-  color: var(--c4);
-  text-decoration: underline;
-}
-body main header h3 {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 4rem;
-  color: var(--c4);
-}
-body main header h4 {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 3rem;
-  color: var(--c4);
-}
-body main header #dateinfo {
+main header .header-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px; /* Default radius */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  flex: 1;
+  min-width: 300px;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 1rem;
 }
-body main header #weatherinfo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
+main header #dateinfo h2 {
+  font-size: 2rem;
+  font-family: "Montserrat", sans-serif;
+  color: #00ADB5;
 }
-body main section.Allelems {
-  height: 100%;
-  width: 100%;
-  display: flex;
+main header #dateinfo h3 {
+  font-size: 1.2rem;
+  color: #aaaaaa;
+}
+main header #dateinfo .location-badge {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #EEEEEE;
+}
+main header #weatherinfo {
   align-items: flex-start;
+}
+main header #weatherinfo .weather-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+main header #weatherinfo .weather-main #deg {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #EEEEEE;
+}
+main header #weatherinfo .weather-main #weatherdesc {
+  font-size: 1.2rem;
+  color: #00ADB5;
+  text-transform: capitalize;
+}
+main header #weatherinfo .weather-details {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #aaaaaa;
+  flex-wrap: wrap;
+}
+main header #weatherinfo .weather-details i {
+  color: #00ADB5;
+}
+main section.Allelems {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 3rem;
-  padding-top: 2rem;
-}
-body main section.Allelems .elem {
-  height: 25rem;
-  width: 20rem;
-  overflow: hidden;
-  position: relative;
-  border-radius: 2rem;
-  transition: transform 0.2s ease-in-out;
-  cursor: pointer;
-}
-body main section.Allelems .elem img {
-  height: 100%;
+  flex-wrap: wrap;
+  align-items: stretch; /* Ensure cards align */
+  gap: 1.5rem;
   width: 100%;
+  max-width: 1400px;
+  padding-bottom: 2rem;
+}
+main section.Allelems .elem {
+  width: 220px;
+  height: 300px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+main section.Allelems .elem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 173, 181, 0.2);
+}
+main section.Allelems .elem:hover img {
+  transform: scale(1.1);
+}
+main section.Allelems .elem:hover i {
+  opacity: 1;
+  transform: translateY(0);
+}
+main section.Allelems .elem img {
+  width: 100%;
+  height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
+  transition: transform 0.5s ease;
 }
-body main section.Allelems .elem h1 {
+main section.Allelems .elem .elem-content {
   position: absolute;
-  bottom: 2.5%;
-  right: 7.5%;
-  font-family: Montserrat;
-  border-bottom: solid 2px red;
-  border-width: 0px;
-  transition: all 0.2s linear;
-}
-body main section.Allelems .elem h1::after {
-  content: "";
-  position: absolute;
-  left: 0;
   bottom: 0;
+  left: 0;
   width: 100%;
-  height: 2px;
-  background-color: #00ADB5;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-body main section.Allelems .elem h1:hover::after {
-  transform: scaleX(1);
-}
-body main section.Allelems .elem:active {
-  transform: scale(0.98);
-}
-body main .fullelems {
-  height: 100vh;
-  width: 100vw;
-  background-color: var(--c1);
-  display: none;
-  position: absolute;
-  top: 0;
-}
-body main .fullelems .closebtn {
-  position: absolute;
-  top: 2%;
-  right: 2%;
-  background: none;
-  border: none;
-  background-color: var(--c3);
-  font-size: 2rem;
-  color: var(--c4);
-  cursor: pointer;
-  padding: 0.5rem;
-  border-radius: 50%;
-}
-body main .fullelems.todofullpage #maincontainer {
-  height: 90vh;
-  width: 90vw;
-  margin-left: 5vw;
-  margin-top: 5vh;
-  background-color: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder {
-  height: 90%;
-  width: 30%;
-  background-color: var(--c2);
-  border-radius: 20px;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
   height: 100%;
-  width: 100%;
-  gap: 3rem;
-  padding-top: 1rem;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form #imp {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form #imp input {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50% !important;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form #imp label {
-  font-size: 1.5rem;
-  color: var(--c4);
-  font-family: Poppins;
-  white-space: nowrap;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form input {
-  width: 80%;
-  height: 3rem;
-  border-radius: 10px;
-  border: none;
-  padding: 1rem;
-  font-size: 1rem;
-  outline: none;
-  font-size: 2rem;
-  font-family: Poppins;
-  background-color: var(--c4);
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form textarea {
-  width: 80%;
-  height: 40%;
-  border-radius: 10px;
-  border: none;
-  padding: 0.5rem;
-  font-size: 1rem;
-  outline: none;
-  font-size: 2rem;
-  font-family: Open Sans;
-  background-color: var(--c4);
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form h3 {
-  font-size: 2rem;
-  color: var(--c1);
-  font-family: Poppins;
-}
-body main .fullelems.todofullpage #maincontainer .taskadder form button {
-  width: 50%;
-  height: 2.5rem;
-  border-radius: 10px;
-  border: none;
-  background-color: var(--c3);
-  color: var(--c4);
-  font-size: 1.5rem;
-  cursor: pointer;
-  font-family: Poppins;
-}
-body main .fullelems.todofullpage #maincontainer .addlist {
-  height: 90%;
-  width: 60%;
-  background-color: green;
-  border-radius: 20px;
-  padding-top: 2rem;
-  display: flex;
-  align-items: center;
-  overflow: auto;
-  gap: 1rem;
   flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  opacity: 0.9;
 }
-body main .fullelems.todofullpage #maincontainer .addlist .task {
-  width: 95%;
-  background-color: transparent;
+main section.Allelems .elem .elem-content h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.5rem;
+  color: #EEEEEE;
+  border-bottom: 3px solid #00ADB5;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+main section.Allelems .elem .elem-content i {
+  font-size: 2rem;
+  color: #00ADB5;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+main .fullelems {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: none; /* Toggled by JS */
+  animation: fadeIn 0.3s ease;
+  overflow-y: auto;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+main .fullelems .modal-content {
+  width: 90%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding-bottom: 2rem;
+}
+main .fullelems .modal-content.centered {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main .fullelems .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: grey;
-  padding: 1rem 2rem;
-  border-radius: 1rem;
+  margin-bottom: 2rem;
 }
-body main .fullelems.todofullpage #maincontainer .addlist .task .taskdetails {
-  color: black;
+main .fullelems .modal-header h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.5rem;
+  color: #00ADB5;
+}
+main .fullelems .closebtn {
+  background: #393E46;
+  border: none;
+  color: #EEEEEE;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   font-size: 1.2rem;
-  font-family: Open Sans;
-  margin-left: 1rem;
-  display: flex;
-  align-items: center;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task .taskdetails span.true {
-  opacity: 1;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task .taskdetails span.false {
-  opacity: 0;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task .taskdetails .impmarker {
-  background-color: red;
-  color: white;
-  padding: 0.2rem 0.5rem;
-  border-radius: 0.5rem;
-  margin-left: 1rem;
-  font-size: 1rem;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton {
-  display: flex;
-  gap: 1rem;
-  margin-right: 1rem;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton #Taskhandler {
-  background-color: var(--c3);
-  color: var(--c4);
-  font-family: "Courier New", Courier, monospace;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton #Taskdeleter {
-  background-color: red;
-  color: var(--c4);
-  font-family: "Courier New", Courier, monospace;
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton .cbutton {
-  border: none;
-  border-radius: 10px;
-  padding: 0.5rem 1rem;
   cursor: pointer;
-  font-family: Poppins;
-  font-size: 1.5rem;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton .cbutton:hover {
-  transform: scale(1.08);
-}
-body main .fullelems.todofullpage #maincontainer .addlist .task #controlsbutton .cbutton:active {
-  transform: scale(0.95);
-}
-body .fullelems.dailyplannerfullpage #dailyplanner {
-  background-color: var(--c3);
-  height: 85%;
-  width: 95%;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 10px;
-  margin: auto;
-  flex-wrap: wrap;
-  overflow: auto;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-}
-body .fullelems.dailyplannerfullpage #dailyplanner .time {
-  width: 49%;
-  background-color: var(--c2);
-  display: flex;
-  color: white;
-  align-items: center;
-  position: relative;
-}
-body .fullelems.dailyplannerfullpage #dailyplanner .time p {
+  transition: all 0.3s ease;
   position: absolute;
-  top: 2%;
-  left: 0.5%;
-  font-size: 1.5rem;
-  font-family: Poppins;
-  font-weight: 200;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
 }
-body .fullelems.dailyplannerfullpage #dailyplanner .time input {
-  height: 5rem;
-  width: 100%;
-  background-color: var(--c2);
-  outline: none;
-  font-size: 2rem;
-  color: var(--c4);
+main .fullelems .closebtn:hover {
+  background: #ff4757;
 }
-body .fullelems.motivationfullpage #Motivation {
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-body .fullelems.motivationfullpage .motivationalquotes {
-  height: 50%;
-  width: 50%;
-  position: relative;
-}
-body .fullelems.motivationfullpage .motivationalquotes #author {
-  width: 30%;
-  height: 30%;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%);
-  background-color: red;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  position: absolute;
-  top: -22.5%;
+main .glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px; /* Default radius */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
   border-radius: 20px;
+  padding: 1.5rem;
 }
-body .fullelems.motivationfullpage .motivationalquotes #author p {
-  font-size: 2rem;
-  font-family: Poppins;
-  font-weight: 200;
-  position: absolute;
-  top: 20%;
-}
-body .fullelems.motivationfullpage .motivationalquotes #author #author {
+
+/* --- SPECIFIC MODAL STYLES --- */
+/* 1. Todo Page */
+#maincontainer {
   display: flex;
-  align-items: space-between;
-  justify-content: center;
-  flex-direction: column;
-}
-body .fullelems.motivationfullpage .motivationalquotes #author #author .author1 p {
-  font-size: 1rem;
-  font-family: Poppins;
-  font-weight: 200;
-}
-body .fullelems.motivationfullpage .motivationalquotes .quotebox {
-  height: 90%;
-  width: 100%;
-  background-color: var(--c3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  color: var(--c4);
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-}
-body .fullelems.pomodorofullpage #pomodoro {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  top: 50%;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 2rem;
+  height: 70vh;
 }
-body .fullelems.pomodorofullpage #pomodoro #wrapper {
-  height: 400px;
-  width: 400px;
-  background-color: var(--c2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+#maincontainer .taskadder {
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
-body .fullelems.pomodorofullpage #pomodoro #wrapper #status {
-  height: 50px;
-  width: 100%;
+#maincontainer .taskadder .Taskform {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#maincontainer .taskadder .Taskform .modern-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+}
+#maincontainer .taskadder .Taskform .modern-input:focus {
+  outline: 2px solid #00ADB5;
+}
+#maincontainer .taskadder .Taskform #imp {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.5rem;
 }
-body .fullelems.pomodorofullpage #pomodoro #wrapper #status h2 {
-  font-size: 1.5rem;
-  color: var(--c4);
-  font-family: Poppins;
-  padding-top: 30px;
-  white-space: nowrap;
+#maincontainer .taskadder .Taskform #imp input {
+  width: 1.2rem;
+  height: 1.2rem;
 }
-body .fullelems.pomodorofullpage #pomodoro #wrapper #timer h1 {
-  font-size: 8rem;
-  color: var(--c4);
-  font-family: "Courier New", Courier, monospace;
-}
-body .fullelems.pomodorofullpage #pomodoro #wrapper #controls .button1 {
-  padding: 20px 20px;
-  font-size: 1.5rem;
-  margin: 0 10px;
+#maincontainer .taskadder .Taskform .primary-btn {
+  background: #00ADB5;
+  color: white;
   border: none;
-  border-radius: 5px;
-  background-color: var(--c3);
-  color: var(--c4);
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
   cursor: pointer;
-  font-family: Poppins;
-  box-shadow: 7px 7px 15px rgba(0, 0, 0, 0.5);
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: opacity 0.3s ease;
 }
-body .fullelems.pomodorofullpage #pomodoro #wrapper #controls .button1:hover {
-  transform: scale(1.1);
+#maincontainer .taskadder .Taskform .primary-btn:hover {
+  opacity: 0.9;
 }
-body .fullelems.pomodorofullpage #pomodoro #wrapper #controls .button1:active {
+#maincontainer .addlist {
+  flex: 2;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#maincontainer .addlist .task {
+  background: #393E46;
+  padding: 1rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#maincontainer .addlist .task .taskdetails {
+  display: flex;
+  align-items: center;
+}
+#maincontainer .addlist .task .taskdetails h1 {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+#maincontainer .addlist .task .taskdetails .impmarker.true {
+  background: #ff4757;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-left: 10px;
+}
+#maincontainer .addlist .task .taskdetails .impmarker.false {
+  display: none;
+}
+#maincontainer .addlist .task .cbutton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-left: 5px;
+  transition: transform 0.3s ease;
+}
+#maincontainer .addlist .task .cbutton:active {
   transform: scale(0.95);
-  box-shadow: none;
+}
+#maincontainer .addlist .task #Taskhandler {
+  background: #00ADB5;
+  color: white;
+}
+#maincontainer .addlist .task #Taskdeleter {
+  background: #ff4757;
+  color: white;
+}
+
+/* 2. Pomodoro Page */
+#pomodoro #wrapper {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  padding: 3rem;
+}
+#pomodoro #wrapper #status {
+  margin-bottom: 1rem;
+}
+#pomodoro #wrapper #status h2 {
+  font-size: 1.5rem;
+}
+#pomodoro #timer h1 {
+  font-size: 6rem;
+  font-family: "JetBrains Mono", monospace;
+  color: #00ADB5;
+  margin: 1rem 0;
+  text-shadow: 0 0 20px rgba(0, 173, 181, 0.5);
+}
+#pomodoro #controls .button1 {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #393E46;
+  color: #EEEEEE;
+  font-size: 1.2rem;
+  margin: 0 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#pomodoro #controls .button1:hover {
+  transform: scale(1.1);
+  background: #00ADB5;
+}
+
+/* 3. Motivation Page */
+#Motivation {
+  max-width: 800px;
+  text-align: center;
+  padding: 4rem;
+  position: relative;
+}
+#Motivation .quote-icon {
+  font-size: 3rem;
+  color: #393E46;
+  margin-bottom: 1rem;
+}
+#Motivation .quotebox .quote {
+  font-size: 2rem;
+  font-style: italic;
+  font-family: "Georgia", serif;
+  line-height: 1.4;
+}
+#Motivation #author .author1 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  color: #00ADB5;
+  font-weight: 600;
+}
+
+/* 4. Daily Planner */
+#dailyplanner {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+#dailyplanner .time {
+  background: #393E46;
+  border-radius: 10px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#dailyplanner .time p {
+  background: #00ADB5;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+#dailyplanner .time input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1rem;
+  color: white;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+  }
+  #dateinfo, #weatherinfo {
+    width: 100%;
+  }
+  section.Allelems .elem {
+    width: 45%;
+    height: 200px;
+  }
+  #maincontainer {
+    flex-direction: column;
+    height: auto;
+  }
+  .taskadder, .addlist {
+    width: 100%;
+  }
+  .modal-content {
+    width: 95%;
+    margin-top: 4rem;
+  }
+  #dailyplanner {
+    grid-template-columns: 1fr;
+  }
+  #pomodoro #timer h1 {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 480px) {
+  section.Allelems .elem {
+    width: 100%;
+  }
+  .modal-header h1 {
+    font-size: 1.8rem;
+  }
 }/*# sourceMappingURL=style.css.map */
