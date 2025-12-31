@@ -16,6 +16,22 @@
 
 <body>
     <main>
+        <header>
+            <div id="dateinfo">
+                <h2 id="Date">Date</h2>
+                <h3 id="Day">Day</h3>
+                <h4>Surat , Gujrat</h4>
+            </div>
+            <div id="weatherinfo">
+                <h2 id="deg">25&deg;C</h2>
+                <h2 id="precipitation">Precipitation</h2>
+                <h3 id="humidity">Humidity</h3>
+                <h3 id="wind">Wind</h3>
+                <h2 id="weatherinfo">WeatherInfo</h2>
+                <h4 id="weatherdesc">Light Rain</h4>
+            </div>
+        </header>
+        <div>
         <section class='Allelems'>
             <div id="0" class="elem"><img
                     src="https://plus.unsplash.com/premium_photo-1710962184909-f9f8dc2c9f5f?q=80&w=3987&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
@@ -71,22 +87,38 @@
             <button class="closebtn" id="1">
                 <i class="fa-solid fa-xmark"></i>
             </button>
+            <div id="pomodoro">
+                <div id="wrapper">
+                    <div id="status">
+                        <h2 id="statustext">Ready to work!</h2>
+                    </div>
+                    <div id="timer">
+                        <h1 id="time">25:00</h1>
+                    </div>
+                    <div id="controls">
+                        <button id="start" class="button1">Start</button>
+                        <button id="pause" class="button1">Pause</button>
+                        <button id="reset" class="button1">Reset</button>
+                    </div>
+                </div>
+            </div>
         </section>
         <section class="fullelems motivationfullpage" id="2">
             <div id="Motivation">
-            <h1>Motivation</h1>
-            <button class="closebtn" id="2">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="motivationalquotes">
-                <div id="author">
-                    <h1 class="author">Quotes</h1>
-                    <p class="author1">- Steve Jobs</p>
+                <h1>Motivation</h1>
+                <button class="closebtn" id="2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="motivationalquotes">
+                    <div id="author">
+                        <h1 class="author">Quotes</h1>
+                        <p class="author1"></p>
+                    </div>
+                    <div class="quotebox">
+                        <p class="quote"></p>
+                    </div>
                 </div>
-                <div class="quotebox">
-                    <p class="quote">“The only way to do great work is to love what you do.”</p>
-                </div>
-            </div></div>
+            </div>
         </section>
         <section class="fullelems dailyplannerfullpage" id="3">
             <h1>Daily planner</h1>
@@ -110,10 +142,12 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </section>
+        </div>
     </main>
 </body>
 <script src="1.js"></script>
 <script src="2.js"></script>
 <script src="3.js"></script>
-
+<script src="4.js"></script>
+<script src="5.js"></script>
 </html>

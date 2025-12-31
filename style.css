@@ -24,6 +24,59 @@ body main {
   height: 100%;
   width: 100%;
   background-color: var(--c1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+body main header {
+  font-family: "Courier New", Courier, monospace;
+  height: 30%;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: var(--c2);
+  margin: 2rem;
+  border-radius: 10px;
+  border: solid 2px var(--c3);
+}
+body main header h1 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 3rem;
+  color: var(--c4);
+  font-size: 3rem;
+}
+body main header h2 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.5rem;
+  color: var(--c4);
+  text-decoration: underline;
+}
+body main header h3 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 4rem;
+  color: var(--c4);
+}
+body main header h4 {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 3rem;
+  color: var(--c4);
+}
+body main header #dateinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+body main header #weatherinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
 }
 body main section.Allelems {
   height: 100%;
@@ -307,8 +360,8 @@ body .fullelems.motivationfullpage .motivationalquotes {
   position: relative;
 }
 body .fullelems.motivationfullpage .motivationalquotes #author {
-  width: 20%;
-  height: 20%;
+  width: 30%;
+  height: 30%;
   clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%);
   background-color: red;
   display: flex;
@@ -316,7 +369,7 @@ body .fullelems.motivationfullpage .motivationalquotes #author {
   justify-content: center;
   flex-direction: column;
   position: absolute;
-  top: -15%;
+  top: -22.5%;
   border-radius: 20px;
 }
 body .fullelems.motivationfullpage .motivationalquotes #author p {
@@ -326,9 +379,16 @@ body .fullelems.motivationfullpage .motivationalquotes #author p {
   position: absolute;
   top: 20%;
 }
-body .fullelems.motivationfullpage .motivationalquotes #author .author {
-  position: absolute;
-  top: 2.5%;
+body .fullelems.motivationfullpage .motivationalquotes #author #author {
+  display: flex;
+  align-items: space-between;
+  justify-content: center;
+  flex-direction: column;
+}
+body .fullelems.motivationfullpage .motivationalquotes #author #author .author1 p {
+  font-size: 1rem;
+  font-family: Poppins;
+  font-weight: 200;
 }
 body .fullelems.motivationfullpage .motivationalquotes .quotebox {
   height: 90%;
@@ -340,4 +400,65 @@ body .fullelems.motivationfullpage .motivationalquotes .quotebox {
   font-size: 3rem;
   color: var(--c4);
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+body .fullelems.pomodorofullpage #pomodoro {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper {
+  height: 400px;
+  width: 400px;
+  background-color: var(--c2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper #status {
+  height: 50px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper #status h2 {
+  font-size: 1.5rem;
+  color: var(--c4);
+  font-family: Poppins;
+  padding-top: 30px;
+  white-space: nowrap;
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper #timer h1 {
+  font-size: 8rem;
+  color: var(--c4);
+  font-family: "Courier New", Courier, monospace;
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper #controls .button1 {
+  padding: 20px 20px;
+  font-size: 1.5rem;
+  margin: 0 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--c3);
+  color: var(--c4);
+  cursor: pointer;
+  font-family: Poppins;
+  box-shadow: 7px 7px 15px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper #controls .button1:hover {
+  transform: scale(1.1);
+}
+body .fullelems.pomodorofullpage #pomodoro #wrapper #controls .button1:active {
+  transform: scale(0.95);
+  box-shadow: none;
 }/*# sourceMappingURL=style.css.map */
